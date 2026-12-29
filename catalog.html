@@ -312,6 +312,19 @@
       align-items: center;
       justify-content: center;
     }
+    /* The delta emblem's own glyph (Noto Sans Egyptian Hieroglyphs, OFL), so it
+       shows on every device and not only where the system has the font */
+    @font-face {
+      font-family: 'kg delta';
+      font-display: block;
+      src: local('Noto Sans Egyptian Hieroglyphs'), local('NotoSansEgyptianHieroglyphs-Regular'),
+           url(data:font/woff2;base64,d09GMgABAAAAAATMAA0AAAAACIQAAAR7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cNAZgAGwRCAqFcIRWCwgAATYCJAMMBCAFhV4HIBv/BsjEB77TeqNgJnXQelZB5RULIknrNGslew66cNolcgshyVGfRP7/+6k/AD/gUniKv+8ikqLLbEDvPFolwXjAMLItw6suYBebQABgEc4iiDnz8sshAg3a7vU6QgUkUwYaPxLZttjQg1CtoaMboT0txj6ENhlqjqapLuJtMABpIquJMc/TIhqRTMx6g+QYkmZokqRXARQJHvpLWUVFWbgO3utlYv+/CDCxxDz4JMhgah0J8SCBgMKm/AjGcwaCYyiwBkl/JnWvbHMTbykIEEkb2CKaDtCguxr42Wd4r9f7JSDbMOH1wi8yUA4pACFL/OMilENbaIAvZWi6t0csEnOMD93qw0g65Nt3KywOqeMsaxqVWw4elMp333qksnuyzHdc3D2PR+G85Ylyf/RRJbdo2HUj7ZwrbeSc7I5LNvLgRoR09KLc4mBN55Wj51mTQ2pxsCb3vPNu1nQ79exr1mST20ZZ09nxDvXT3q8yO1UHnJx5RGa1cmZPhvMeZ3al3XFxZrvCfoAzn5swco4zK2y7Qm3uebbzyvPu9NGrp/eFLWUX732dbbn9+vV4k/sua1IPD0utXE9/jAPckUsq+z2PR2V3OmXBNodDevv1nOEdUmur/ZLCbg9zPF6866ly607ZyCK7U2HfHeZ43Phw+0Ntclp7GoISWkXOXW+Pua2c5SvRla168Y3TEJ7ZePazOZLr9KwiMs6/mZ7DGLj7wXlC+l02hU2h3zlKUm/4+RT0KhZWCEr4gBeu3IhPbxdmhhvYwZcpOf6+Gplyqb9/8UAzJIpWadjiLD9f389DDlfIFJIfBwaK/f2Xpk/Q+HK6tpurG0MlYib9SFDgjFUDP7KKEun23M/9/bL9Doc1SuXcj82rZgQGHVEyYk5i3PFn3pW5YedegB+sEmi/M9e9yZLUonUktSgitVf5+4fZ9Fzi7dhCIpk25EzWbrdw3Fgm7UYA1pStVc4SzGbeLpbKZlDNv37bPLZblDv5jx2WVLnn0o3FRVl/aqp/nNWu+SPri0W/55z0dYfdWPxF+g+ZeFn7SKwtSmBCm/ym/Cbyo37Ii78+vsLtYb+atZ/8P+j/i8JTTOytM5Md+LfRIfzq/yCvQngKD+p4iqxGI34FBDySAKop+i+kYfodH2zEYb8InYGNFuPQeeKmoiIwhdigIuFLLFJRqCfCVTTy8VzFoBzLVALMQzr4srcAOhhhxACGMAkJSEA/TnagD524vQ9G9ECPtszuIXQgHv0wQItC9MOoBMrQUoibCy0WYwBG6Ak+G3p0wIB+aNGDm3UYQhxK0YFhPpdugQGV1YEh6GEO8UhGPBKRiGRMBj+ndCdaMF8O6KCfC4qHGguQhHhkspdTEY8MxCEN7UhDKzSzsvDcap7bhOd08UNz+Q1ZKEIRsjB53SMSc5uxYfZ5lS+GAXpoz5LdRZYqTgaPcujIIj+4obhzugsdaGtmmLm7Bt2pspCr1fcBtJitPDUfrYhHG/rRiwT0DSbeksAQEtYzNF9D3JmNwSbNj70VvDuQDB0AAA==) format('woff2');
+      unicode-range: U+13186;
+    }
+    .delta-era-emblem,
+    #deltaGlyph {
+      font-family: 'Urbanist', 'kg delta', sans-serif;
+    }
     .delta-era-emblem {
       font-size: clamp(3.5rem, 7vw, 5.5rem);
       color: #fff;
@@ -926,6 +939,17 @@
     }
 
     /* ── Responsive ───────────────────────────────── */
+    /* No hover on a touch screen: the buttons are always there */
+    @media (hover: none) {
+      .track-action-btn {
+        opacity: 1;
+      }
+
+      .track-row {
+        scroll-margin-top: 90px;
+      }
+    }
+
     @media (max-width: 768px) {
       .album-header {
         grid-template-columns: 1fr;
@@ -933,6 +957,7 @@
       }
 
       .album-cover {
+        width: 100%;
         max-width: 280px;
         margin: 0 auto;
       }
@@ -954,20 +979,36 @@
       }
 
       .tracklist-header {
-        grid-template-columns: 30px 1fr 50px;
+        grid-template-columns: 30px 1fr 60px 64px;
       }
 
-      .tracklist-header span:nth-child(3),
-      .tracklist-header span:nth-child(4) {
+      .tracklist-header span:nth-child(3) {
         display: none;
       }
 
       .track-main {
-        grid-template-columns: 30px 1fr 50px;
+        grid-template-columns: 30px 1fr 60px 64px;
       }
 
-      .track-action {
+      /* Opening the lyrics scrolls the row up: stop it below the menu bar */
+      .track-row {
+        scroll-margin-top: 74px;
+      }
+
+      /* A tap on the row plays it, so a phone needs only the lyrics button */
+      .track-action:nth-child(3) {
         display: none;
+      }
+
+      .track-action-btn {
+        opacity: 1;
+        position: relative;
+      }
+
+      .track-action-btn::after {
+        content: '';
+        position: absolute;
+        inset: -16px -6px;
       }
 
       .lyrics-inner {
@@ -990,7 +1031,37 @@
         margin-bottom: 0;
       }
 
+      .lyrics-sidebar__title,
+      .lyrics-sidebar__album {
+        margin-bottom: 0;
+      }
+
       .cursor-dot { display: none; }
+    }
+
+    /* The narrowest phones: the longest titles stay on one line */
+    @media (max-width: 340px) {
+      .tracklist-header,
+      .track-main {
+        grid-template-columns: 24px 1fr 56px 54px;
+        gap: 8px;
+      }
+
+      .tracklist-header span {
+        letter-spacing: 0.15em;
+      }
+
+      .tracklist-header span:last-child {
+        margin-right: -1.35px;
+      }
+
+      .lyrics-sidebar {
+        gap: 10px;
+      }
+
+      .lyrics-sidebar__title {
+        font-size: 1rem;
+      }
     }
   </style>
 </head>
