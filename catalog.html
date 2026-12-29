@@ -530,7 +530,7 @@
       display: grid;
       grid-template-columns: 40px 1fr 60px 60px 80px;
       gap: 12px;
-      align-items: center;
+      align-items: baseline;
       padding: 18px 0;
       cursor: pointer;
       transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
@@ -556,17 +556,24 @@
       position: relative;
     }
 
+    /* Sits on the digits' own line and rises to half their height, so it is in
+       the middle of the number whatever font the device has. Takes no width. */
     .track-popular-dot {
       display: inline-block;
       width: 4px;
       height: 4px;
       background: var(--pure-white);
       border-radius: 50%;
-      position: absolute;
-      left: -10px;
-      top: 50%;
-      transform: translateY(-50%);
+      position: relative;
+      margin-right: -4px;
+      left: calc(-10px - (var(--num-col, 40px) - 1.2em) / 2);
+      bottom: calc(0.365em - 2px);
       opacity: 0.5;
+    }
+    @supports (width: 1cap) {
+      .track-popular-dot {
+        bottom: calc(0.5cap - 2px);
+      }
     }
 
     .track-main:hover .track-num {
@@ -987,6 +994,7 @@
       }
 
       .track-main {
+        --num-col: 30px;
         grid-template-columns: 30px 1fr 60px 64px;
       }
 
@@ -1043,6 +1051,7 @@
     @media (max-width: 340px) {
       .tracklist-header,
       .track-main {
+        --num-col: 24px;
         grid-template-columns: 24px 1fr 56px 54px;
         gap: 8px;
       }
