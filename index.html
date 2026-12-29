@@ -612,6 +612,34 @@
       transform: translateY(0);
     }
 
+    /* The delta emblem's own glyph (Noto Sans Egyptian Hieroglyphs, OFL), so it
+       shows on every device and not only where the system has the font */
+    @font-face {
+      font-family: 'kg delta';
+      font-display: block;
+      src: local('Noto Sans Egyptian Hieroglyphs'), local('NotoSansEgyptianHieroglyphs-Regular'),
+           url(data:font/woff2;base64,d09GMgABAAAAAATMAA0AAAAACIQAAAR7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cNAZgAGwRCAqFcIRWCwgAATYCJAMMBCAFhV4HIBv/BsjEB77TeqNgJnXQelZB5RULIknrNGslew66cNolcgshyVGfRP7/+6k/AD/gUniKv+8ikqLLbEDvPFolwXjAMLItw6suYBebQABgEc4iiDnz8sshAg3a7vU6QgUkUwYaPxLZttjQg1CtoaMboT0txj6ENhlqjqapLuJtMABpIquJMc/TIhqRTMx6g+QYkmZokqRXARQJHvpLWUVFWbgO3utlYv+/CDCxxDz4JMhgah0J8SCBgMKm/AjGcwaCYyiwBkl/JnWvbHMTbykIEEkb2CKaDtCguxr42Wd4r9f7JSDbMOH1wi8yUA4pACFL/OMilENbaIAvZWi6t0csEnOMD93qw0g65Nt3KywOqeMsaxqVWw4elMp333qksnuyzHdc3D2PR+G85Ylyf/RRJbdo2HUj7ZwrbeSc7I5LNvLgRoR09KLc4mBN55Wj51mTQ2pxsCb3vPNu1nQ79exr1mST20ZZ09nxDvXT3q8yO1UHnJx5RGa1cmZPhvMeZ3al3XFxZrvCfoAzn5swco4zK2y7Qm3uebbzyvPu9NGrp/eFLWUX732dbbn9+vV4k/sua1IPD0utXE9/jAPckUsq+z2PR2V3OmXBNodDevv1nOEdUmur/ZLCbg9zPF6866ly607ZyCK7U2HfHeZ43Phw+0Ntclp7GoISWkXOXW+Pua2c5SvRla168Y3TEJ7ZePazOZLr9KwiMs6/mZ7DGLj7wXlC+l02hU2h3zlKUm/4+RT0KhZWCEr4gBeu3IhPbxdmhhvYwZcpOf6+Gplyqb9/8UAzJIpWadjiLD9f389DDlfIFJIfBwaK/f2Xpk/Q+HK6tpurG0MlYib9SFDgjFUDP7KKEun23M/9/bL9Doc1SuXcj82rZgQGHVEyYk5i3PFn3pW5YedegB+sEmi/M9e9yZLUonUktSgitVf5+4fZ9Fzi7dhCIpk25EzWbrdw3Fgm7UYA1pStVc4SzGbeLpbKZlDNv37bPLZblDv5jx2WVLnn0o3FRVl/aqp/nNWu+SPri0W/55z0dYfdWPxF+g+ZeFn7SKwtSmBCm/ym/Cbyo37Ii78+vsLtYb+atZ/8P+j/i8JTTOytM5Md+LfRIfzq/yCvQngKD+p4iqxGI34FBDySAKop+i+kYfodH2zEYb8InYGNFuPQeeKmoiIwhdigIuFLLFJRqCfCVTTy8VzFoBzLVALMQzr4srcAOhhhxACGMAkJSEA/TnagD524vQ9G9ECPtszuIXQgHv0wQItC9MOoBMrQUoibCy0WYwBG6Ak+G3p0wIB+aNGDm3UYQhxK0YFhPpdugQGV1YEh6GEO8UhGPBKRiGRMBj+ndCdaMF8O6KCfC4qHGguQhHhkspdTEY8MxCEN7UhDKzSzsvDcap7bhOd08UNz+Q1ZKEIRsjB53SMSc5uxYfZ5lS+GAXpoz5LdRZYqTgaPcujIIj+4obhzugsdaGtmmLm7Bt2pspCr1fcBtJitPDUfrYhHG/rRiwT0DSbeksAQEtYzNF9D3JmNwSbNj70VvDuQDB0AAA==) format('woff2');
+      unicode-range: U+13186;
+    }
+    .delta-card-emblem,
+    .album-card--delta .album-card__glyph {
+      font-family: 'Urbanist', 'kg delta', sans-serif;
+    }
+    /* The emblem is centred in the space above the text, so the two never meet */
+    .delta-card-art {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: calc(-1 * clamp(16px, 2.2vw, 36px));
+    }
+    .delta-card-emblem {
+      font-size: clamp(2.2rem, 4.4vw, 3rem);
+      color: #fff;
+      line-height: 1;
+      transition: opacity 0.4s, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
     .album-card:hover .delta-card-emblem {
       opacity: 0.95;
       transform: scale(1.06);
@@ -974,6 +1002,7 @@
       <span class="marquee__item">low tone, cold stone, own zone.</span>
       <span class="marquee__item">cold glass, red lips, one night, that's it.</span>
       <span class="marquee__item">middle seat, then i wanted the window.</span>
+      <span class="marquee__item">just the math i've been doing instead.</span>
       <span class="marquee__item">same frame, but the weight shifted.</span>
       <span class="marquee__item">no stories told, but legend felt.</span>
       <span class="marquee__item">vacuum sealed, still breathe.</span>
@@ -989,6 +1018,7 @@
       <span class="marquee__item">low tone, cold stone, own zone.</span>
       <span class="marquee__item">cold glass, red lips, one night, that's it.</span>
       <span class="marquee__item">middle seat, then i wanted the window.</span>
+      <span class="marquee__item">just the math i've been doing instead.</span>
       <span class="marquee__item">same frame, but the weight shifted.</span>
       <span class="marquee__item">no stories told, but legend felt.</span>
       <span class="marquee__item">vacuum sealed, still breathe.</span>
@@ -1026,8 +1056,8 @@
     </p>
     <div class="manifesto__rule"></div>
     <p class="manifesto__sub reveal">
-      <span style="white-space:nowrap;">171.6m+ views. 51.9m+ <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>/30 days. 1.7m+ engagement. 40.5k+ community.</span><br>
-      1 album. 2 ep. 25 singles.
+      <span style="white-space:nowrap;">172.8m+ views. 52.6m+ <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>/30 days. 1.7m+ engagement. 52.4k+ community.</span><br>
+      1 album. 2 ep. 26 singles.
     </p>
   </section>
 
@@ -1155,14 +1185,13 @@
         </div>
       </a>
       <a href="catalog#delta" class="album-card album-card--delta" style="overflow: visible;">
-        <div style="position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;">
-          <span class="delta-card-emblem" style="font-size:clamp(2.5rem,5vw,4rem);color:#fff;opacity:1;line-height:1;margin-bottom:14px;transition:opacity 0.4s,transform 0.5s cubic-bezier(0.16,1,0.3,1);">𓆆</span>
-        </div>
+        <div style="position:absolute;inset:0;background:#000;"></div>
         <span class="album-card__glyph" style="bottom:8px;left:10px;font-size:clamp(0.75rem,1.1vw,1rem);opacity:0.07;color:#fff;position:absolute;z-index:2;">𓆆</span>
         <div class="album-card__overlay">
+          <div class="delta-card-art"><span class="delta-card-emblem">𓆆</span></div>
           <p class="album-card__era"><span class="era-numeral">IV</span></p>
           <h3 class="album-card__title">Delta <span style="font-weight:200;opacity:0.4;font-size:0.7em;">δ</span></h3>
-          <p class="album-card__info">4 releases · kgbird records</p>
+          <p class="album-card__info">5 releases · kgbird records</p>
           <p class="album-card__listen">→</p>
         </div>
       </a>
@@ -1174,7 +1203,7 @@
     <div class="container">
       <div class="stats-row reveal">
         <div class="stat-item">
-          <div class="stat-item__value">25</div>
+          <div class="stat-item__value">26</div>
           <div class="stat-item__label">singles</div>
         </div>
         <div class="stat-item">
